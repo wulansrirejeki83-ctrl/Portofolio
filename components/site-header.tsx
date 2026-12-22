@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Palette } from "lucide-react";
+import { useTheme } from "@/components/theme-provider";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +24,7 @@ export function SiteHeader({
 }: SiteHeaderProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const { openCustomizer } = useTheme();
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/85 backdrop-blur-md">
@@ -71,22 +74,34 @@ export function SiteHeader({
           })}
         </nav>
 
-        <Link
-          href="/karya"
-          className="hidden items-center gap-2 border border-ink/20 px-4 py-2.5 text-[10px] uppercase tracking-[0.22em] text-ink transition-colors duration-300 hover:border-accent hover:text-accent lg:flex"
-        >
-          Baca Karya
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            className="h-3 w-3"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.4"
+        <div className="hidden items-center gap-3 md:flex">
+          <button
+            type="button"
+            onClick={openCustomizer}
+            className="flex items-center gap-2 border border-ink/20 px-3.5 py-2 text-[10px] uppercase tracking-[0.2em] text-ink transition-colors duration-300 hover:border-accent hover:text-accent"
+            aria-label="Atur Tema Tampilan"
           >
-            <path d="M3 8h10M9 4l4 4-4 4" />
-          </svg>
-        </Link>
+            <Palette className="h-3.5 w-3.5 text-accent" />
+            <span>Tema</span>
+          </button>
+
+          <Link
+            href="/karya"
+            className="hidden items-center gap-2 border border-ink/20 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-ink transition-colors duration-300 hover:border-accent hover:text-accent lg:flex"
+          >
+            Baca Karya
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              className="h-3 w-3"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
+            >
+              <path d="M3 8h10M9 4l4 4-4 4" />
+            </svg>
+          </Link>
+        </div>
 
         <button
           type="button"
@@ -140,6 +155,23 @@ export function SiteHeader({
               </span>
             </Link>
           ))}
+
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              openCustomizer();
+            }}
+            className="flex items-center justify-between border-b border-line/70 py-4 text-left transition-colors hover:text-accent"
+          >
+            <span className="flex items-center gap-2.5 font-display text-2xl text-ink">
+              <Palette className="h-5 w-5 text-accent" />
+              Tema & Tampilan
+            </span>
+            <span className="text-[10px] uppercase tracking-[0.25em] text-mute">
+              Atur
+            </span>
+          </button>
           <a
             href={`mailto:${site.email}`}
             className="mt-4 text-[11px] uppercase tracking-[0.2em] text-mute"

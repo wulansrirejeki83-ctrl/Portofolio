@@ -11,7 +11,7 @@ export function WorkCard({ work }: WorkCardProps) {
   return (
     <article className="group">
       <Link href={`/karya/${work.slug}`} className="block">
-        <div className="overflow-hidden">
+        <div className="overflow-hidden theme-rounded">
           <CoverArt
             title={work.title}
             category={work.categoryName}

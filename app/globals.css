@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-@theme {
+:root {
+  /* Default Preset: Classic (Vintage Paper) */
   --color-paper: #f8f3ea;
   --color-paper-soft: #fffdf8;
   --color-paper-deep: #efe5d4;
@@ -9,20 +10,207 @@
   --color-mute: #6f6657;
   --color-line: #ded3c1;
   --color-line-strong: #c9bca5;
-  --color-accent: #8c3a2b;
+  --color-accent: var(--theme-accent-custom, #8c3a2b);
   --color-accent-deep: #6f2c20;
   --color-gold: #b08d57;
   --color-sage: #4d6a46;
   --color-sage-soft: #e7ece2;
 
-  --font-display: var(--font-display-face), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-serif: var(--font-serif-face), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --glow-color-1: rgba(176, 141, 87, 0.12);
+  --glow-color-2: rgba(140, 58, 43, 0.06);
+
+  --font-display-custom: var(--font-display-face), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-serif-custom: var(--font-serif-face), Georgia, "Times New Roman", serif;
+  --font-sans-custom: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --radius-elem: 0px;
+  --grain-opacity: 0.035;
+  --grain-blend: multiply;
+}
+
+/* Preset: Modern Santai (Casual Creative) - anti formal & bersih */
+html[data-theme="modern"] {
+  --color-paper: #f8fafc;
+  --color-paper-soft: #ffffff;
+  --color-paper-deep: #f1f5f9;
+  --color-ink: #0f172a;
+  --color-ink-soft: #334155;
+  --color-mute: #64748b;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+  --color-accent: var(--theme-accent-custom, #2563eb);
+  --color-accent-deep: #1d4ed8;
+  --color-gold: #0284c7;
+  --color-sage: #0d9488;
+  --color-sage-soft: #ccfbf1;
+
+  --glow-color-1: rgba(37, 99, 235, 0.07);
+  --glow-color-2: rgba(13, 148, 136, 0.05);
+
+  --grain-opacity: 0.015;
+}
+
+/* Preset: Kopi & Senja (Warm Cozy) */
+html[data-theme="cozy"] {
+  --color-paper: #faf6f0;
+  --color-paper-soft: #fffdfa;
+  --color-paper-deep: #f2ebe1;
+  --color-ink: #292524;
+  --color-ink-soft: #57534e;
+  --color-mute: #78716c;
+  --color-line: #e7e0d6;
+  --color-line-strong: #d6cbbe;
+  --color-accent: var(--theme-accent-custom, #c2410c);
+  --color-accent-deep: #9a3412;
+  --color-gold: #d97706;
+  --color-sage: #65a30d;
+  --color-sage-soft: #ecfccb;
+
+  --glow-color-1: rgba(217, 119, 6, 0.09);
+  --glow-color-2: rgba(194, 65, 12, 0.06);
+
+  --grain-opacity: 0.025;
+}
+
+/* Preset: Pena Alam (Botanical Sage) */
+html[data-theme="sage"] {
+  --color-paper: #f4f7f4;
+  --color-paper-soft: #fcfffc;
+  --color-paper-deep: #e5ede5;
+  --color-ink: #1a261c;
+  --color-ink-soft: #344636;
+  --color-mute: #566c59;
+  --color-line: #cddccd;
+  --color-line-strong: #b7cab7;
+  --color-accent: var(--theme-accent-custom, #2e7d32);
+  --color-accent-deep: #1b5e20;
+  --color-gold: #849348;
+  --color-sage: #388e3c;
+  --color-sage-soft: #dcfce7;
+
+  --glow-color-1: rgba(46, 125, 50, 0.08);
+  --glow-color-2: rgba(132, 147, 72, 0.06);
+
+  --grain-opacity: 0.025;
+}
+
+/* Preset: Klasik Naskah (Vintage Archive) */
+html[data-theme="classic"] {
+  --color-paper: #f8f3ea;
+  --color-paper-soft: #fffdf8;
+  --color-paper-deep: #efe5d4;
+  --color-ink: #221e19;
+  --color-ink-soft: #4d463b;
+  --color-mute: #6f6657;
+  --color-line: #ded3c1;
+  --color-line-strong: #c9bca5;
+  --color-accent: var(--theme-accent-custom, #8c3a2b);
+  --color-accent-deep: #6f2c20;
+  --color-gold: #b08d57;
+  --color-sage: #4d6a46;
+  --color-sage-soft: #e7ece2;
+
+  --glow-color-1: rgba(176, 141, 87, 0.12);
+  --glow-color-2: rgba(140, 58, 43, 0.06);
+
+  --grain-opacity: 0.035;
+  --grain-blend: multiply;
+}
+
+/* Preset: Malam Penulis (Midnight Slate / Dark Mode) */
+html[data-theme="midnight"] {
+  --color-paper: #12151b;
+  --color-paper-soft: #1a1f28;
+  --color-paper-deep: #242a36;
+  --color-ink: #f1f5f9;
+  --color-ink-soft: #cbd5e1;
+  --color-mute: #94a3b8;
+  --color-line: #2c3444;
+  --color-line-strong: #3d475a;
+  --color-accent: var(--theme-accent-custom, #38bdf8);
+  --color-accent-deep: #0284c7;
+  --color-gold: #fbbf24;
+  --color-sage: #34d399;
+  --color-sage-soft: #064e3b;
+
+  --glow-color-1: rgba(56, 189, 248, 0.06);
+  --glow-color-2: rgba(251, 191, 36, 0.04);
+
+  --grain-blend: screen;
+  --grain-opacity: 0.02;
+}
+
+/* Custom Font Families */
+html[data-font="sans"] {
+  --font-display-custom: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif-custom: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html[data-font="serif"] {
+  --font-display-custom: var(--font-display-face), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-serif-custom: var(--font-serif-face), Georgia, "Times New Roman", serif;
+}
+
+html[data-font="mono"] {
+  --font-display-custom: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-serif-custom: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* Corner Styles */
+html[data-corners="sharp"] {
+  --radius-elem: 0px;
+}
+
+html[data-corners="rounded"] {
+  --radius-elem: 0.625rem;
+}
+
+html[data-corners="pill"] {
+  --radius-elem: 1.25rem;
+}
+
+/* Font Sizes */
+html[data-size="sm"] {
+  font-size: 15px;
+}
+
+html[data-size="md"] {
+  font-size: 16px;
+}
+
+html[data-size="lg"] {
+  font-size: 17.5px;
+}
+
+/* Paper Grain Texture Switch */
+html[data-grain="false"] body::after {
+  display: none !important;
+}
+
+@theme {
+  --color-paper: var(--color-paper);
+  --color-paper-soft: var(--color-paper-soft);
+  --color-paper-deep: var(--color-paper-deep);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-mute: var(--color-mute);
+  --color-line: var(--color-line);
+  --color-line-strong: var(--color-line-strong);
+  --color-accent: var(--color-accent);
+  --color-accent-deep: var(--color-accent-deep);
+  --color-gold: var(--color-gold);
+  --color-sage: var(--color-sage);
+  --color-sage-soft: var(--color-sage-soft);
+
+  --font-display: var(--font-display-custom);
+  --font-serif: var(--font-serif-custom);
+  --font-sans: var(--font-sans-custom);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    transition: font-size 0.2s ease;
   }
 
   body {
@@ -31,8 +219,9 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     background-image:
-      radial-gradient(circle at 12% -5%, rgba(176, 141, 87, 0.12), transparent 42%),
-      radial-gradient(circle at 88% 25%, rgba(140, 58, 43, 0.06), transparent 38%);
+      radial-gradient(circle at 12% -5%, var(--glow-color-1), transparent 42%),
+      radial-gradient(circle at 88% 25%, var(--glow-color-2), transparent 38%);
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   h1,
@@ -51,6 +240,23 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
   }
+
+  /* Adaptive corner radius for interactive elements */
+  html[data-corners="rounded"] button:not(.keep-sharp),
+  html[data-corners="rounded"] input:not(.keep-sharp),
+  html[data-corners="rounded"] textarea:not(.keep-sharp),
+  html[data-corners="rounded"] select:not(.keep-sharp),
+  html[data-corners="rounded"] .theme-rounded {
+    border-radius: var(--radius-elem);
+  }
+
+  html[data-corners="pill"] button:not(.keep-sharp),
+  html[data-corners="pill"] input:not(.keep-sharp),
+  html[data-corners="pill"] textarea:not(.keep-sharp),
+  html[data-corners="pill"] select:not(.keep-sharp),
+  html[data-corners="pill"] .theme-rounded {
+    border-radius: var(--radius-elem);
+  }
 }
 
 /* Butir kertas halus di atas seluruh halaman */
@@ -60,9 +266,10 @@ body::after {
   inset: 0;
   z-index: 80;
   pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: multiply;
+  opacity: var(--grain-opacity, 0.035);
+  mix-blend-mode: var(--grain-blend, multiply);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  transition: opacity 0.3s ease;
 }
 
 @layer components {

@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter, Lora } from "next/font/google";
 import { site } from "@/lib/site";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeCustomizer } from "@/components/theme-customizer";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -68,9 +71,18 @@ export default function RootLayout({
   return (
     <html
       lang="id"
+      suppressHydrationWarning
       className={`${display.variable} ${serif.variable} ${sans.variable}`}
     >
-      <body className="flex min-h-screen flex-col">{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="flex min-h-screen flex-col">
+        <ThemeProvider>
+          {children}
+          <ThemeCustomizer />
+        </ThemeProvider>
+      </body>
     </html>
   );
 }
