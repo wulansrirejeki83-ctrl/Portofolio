@@ -17,7 +17,6 @@ import {
   X,
 } from "lucide-react";
 
-import { useTheme } from "@/components/theme-provider";
 import { logoutAction } from "@/app/admin/actions";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -76,23 +75,6 @@ function Brand({
         </span>
       </span>
     </Link>
-  );
-}
-
-function ThemeSidebarButton({ onNavigate }: { onNavigate?: () => void }) {
-  const { openCustomizer } = useTheme();
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        onNavigate?.();
-        openCustomizer();
-      }}
-      className="flex w-full items-center gap-3 px-3 py-2.5 text-[11px] uppercase tracking-[0.16em] text-ink-soft transition-colors hover:bg-paper-deep/60 hover:text-ink text-left"
-    >
-      <Palette aria-hidden="true" className="h-4 w-4 text-accent" />
-      Ubah Tema & Tampilan
-    </button>
   );
 }
 
@@ -170,7 +152,6 @@ function SidebarContent({
           <ExternalLink aria-hidden="true" className="h-4 w-4 text-mute" />
           Lihat situs
         </Link>
-        <ThemeSidebarButton onNavigate={onNavigate} />
       </nav>
 
       <div className="border-t border-line px-5 py-5">

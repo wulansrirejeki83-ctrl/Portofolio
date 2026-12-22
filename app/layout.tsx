@@ -2,9 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter, Lora } from "next/font/google";
 import { site } from "@/lib/site";
 import { getSiteTheme } from "@/lib/store";
-import { buildThemeInitScript } from "@/lib/theme";
 import { ThemeProvider } from "@/components/theme-provider";
-import { ThemeCustomizer } from "@/components/theme-customizer";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
@@ -72,7 +70,6 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const initialTheme = await getSiteTheme();
-  const initScript = buildThemeInitScript(initialTheme);
 
   return (
     <html
@@ -92,14 +89,8 @@ export default async function RootLayout({
       }
       className={`${display.variable} ${serif.variable} ${sans.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: initScript }} />
-      </head>
       <body className="flex min-h-screen flex-col">
-        <ThemeProvider initialTheme={initialTheme}>
-          {children}
-          <ThemeCustomizer />
-        </ThemeProvider>
+        <ThemeProvider initialTheme={initialTheme}>{children}</ThemeProvider>
       </body>
     </html>
   );
