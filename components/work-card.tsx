@@ -9,7 +9,7 @@ interface WorkCardProps {
 
 export function WorkCard({ work }: WorkCardProps) {
   return (
-    <article className="group">
+    <article className="group theme-card">
       <Link href={`/karya/${work.slug}`} className="block">
         <div className="overflow-hidden theme-rounded">
           <CoverArt

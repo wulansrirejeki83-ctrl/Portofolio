@@ -44,6 +44,12 @@ const navigation = [
     exact: false,
   },
   { href: "/admin/profil", label: "Profil", icon: UserRound, exact: false },
+  {
+    href: "/admin/tema",
+    label: "Tema & Tampilan",
+    icon: Palette,
+    exact: false,
+  },
 ];
 
 function isActive(pathname: string, href: string, exact: boolean): boolean {

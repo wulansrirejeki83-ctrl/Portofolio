@@ -27,14 +27,14 @@ export function SiteHeader({
   const { openCustomizer } = useTheme();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/85 backdrop-blur-md">
+    <header className="site-header-bar sticky top-0 z-40 backdrop-blur-md transition-all duration-300">
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link
           href="/"
           className="group flex items-center gap-3"
           aria-label={`${name} — Beranda`}
         >
-          <span className="flex h-11 w-11 items-center justify-center border border-ink/25 font-display text-xl leading-none transition-colors duration-300 group-hover:border-accent group-hover:text-accent">
+          <span className="theme-rounded flex h-11 w-11 items-center justify-center border border-ink/25 font-display text-xl leading-none transition-colors duration-300 group-hover:border-accent group-hover:text-accent">
             {initials}
           </span>
           <span className="flex flex-col">
@@ -87,7 +87,7 @@ export function SiteHeader({
 
           <Link
             href="/karya"
-            className="hidden items-center gap-2 border border-ink/20 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-ink transition-colors duration-300 hover:border-accent hover:text-accent lg:flex"
+            className="theme-btn hidden items-center gap-2 border border-ink/20 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-ink transition-colors duration-300 hover:border-accent hover:text-accent lg:flex"
           >
             Baca Karya
             <svg

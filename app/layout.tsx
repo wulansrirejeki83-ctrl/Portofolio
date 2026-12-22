@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter, Lora } from "next/font/google";
 import { site } from "@/lib/site";
-import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { getSiteTheme } from "@/lib/store";
+import { buildThemeInitScript } from "@/lib/theme";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeCustomizer } from "@/components/theme-customizer";
 import "./globals.css";
+
+export const dynamic = "force-dynamic";
 
 const display = Cormorant_Garamond({
   subsets: ["latin"],
@@ -59,26 +62,41 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f8f3ea",
-  colorScheme: "light",
+  themeColor: "#f8fafc",
+  colorScheme: "light dark",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const initialTheme = await getSiteTheme();
+  const initScript = buildThemeInitScript(initialTheme);
+
   return (
     <html
       lang="id"
       suppressHydrationWarning
+      data-theme={initialTheme.surface || initialTheme.preset}
+      data-font={initialTheme.font}
+      data-card={initialTheme.cardStyle}
+      data-header={initialTheme.headerStyle}
+      data-corners={initialTheme.corners}
+      data-size={initialTheme.fontSize}
+      data-grain={initialTheme.paperGrain ? "true" : "false"}
+      style={
+        {
+          "--theme-accent-custom": initialTheme.accent,
+        } as React.CSSProperties
+      }
       className={`${display.variable} ${serif.variable} ${sans.variable}`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>
       <body className="flex min-h-screen flex-col">
-        <ThemeProvider>
+        <ThemeProvider initialTheme={initialTheme}>
           {children}
           <ThemeCustomizer />
         </ThemeProvider>

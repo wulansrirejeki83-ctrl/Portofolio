@@ -1,35 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Default Preset: Classic (Vintage Paper) */
-  --color-paper: #f8f3ea;
-  --color-paper-soft: #fffdf8;
-  --color-paper-deep: #efe5d4;
-  --color-ink: #221e19;
-  --color-ink-soft: #4d463b;
-  --color-mute: #6f6657;
-  --color-line: #ded3c1;
-  --color-line-strong: #c9bca5;
-  --color-accent: var(--theme-accent-custom, #8c3a2b);
-  --color-accent-deep: #6f2c20;
-  --color-gold: #b08d57;
-  --color-sage: #4d6a46;
-  --color-sage-soft: #e7ece2;
-
-  --glow-color-1: rgba(176, 141, 87, 0.12);
-  --glow-color-2: rgba(140, 58, 43, 0.06);
-
-  --font-display-custom: var(--font-display-face), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --font-serif-custom: var(--font-serif-face), Georgia, "Times New Roman", serif;
-  --font-sans-custom: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-
-  --radius-elem: 0px;
-  --grain-opacity: 0.035;
-  --grain-blend: multiply;
-}
-
-/* Preset: Modern Santai (Casual Creative) - anti formal & bersih */
-html[data-theme="modern"] {
+  /* Default Preset: Modern Santai */
   --color-paper: #f8fafc;
   --color-paper-soft: #ffffff;
   --color-paper-deep: #f1f5f9;
@@ -47,32 +19,100 @@ html[data-theme="modern"] {
   --glow-color-1: rgba(37, 99, 235, 0.07);
   --glow-color-2: rgba(13, 148, 136, 0.05);
 
+  --font-display-custom: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif-custom: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans-custom: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --radius-elem: 0.625rem;
   --grain-opacity: 0.015;
+  --grain-blend: multiply;
 }
 
-/* Preset: Kopi & Senja (Warm Cozy) */
-html[data-theme="cozy"] {
-  --color-paper: #faf6f0;
-  --color-paper-soft: #fffdfa;
-  --color-paper-deep: #f2ebe1;
-  --color-ink: #292524;
-  --color-ink-soft: #57534e;
-  --color-mute: #78716c;
-  --color-line: #e7e0d6;
-  --color-line-strong: #d6cbbe;
-  --color-accent: var(--theme-accent-custom, #c2410c);
-  --color-accent-deep: #9a3412;
-  --color-gold: #d97706;
-  --color-sage: #65a30d;
-  --color-sage-soft: #ecfccb;
-
-  --glow-color-1: rgba(217, 119, 6, 0.09);
-  --glow-color-2: rgba(194, 65, 12, 0.06);
-
-  --grain-opacity: 0.025;
+/* 1. Modern Santai */
+html[data-theme="modern"] {
+  --color-paper: #f8fafc;
+  --color-paper-soft: #ffffff;
+  --color-paper-deep: #f1f5f9;
+  --color-ink: #0f172a;
+  --color-ink-soft: #334155;
+  --color-mute: #64748b;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+  --color-accent: var(--theme-accent-custom, #2563eb);
+  --color-accent-deep: #1d4ed8;
+  --color-gold: #0284c7;
+  --color-sage: #0d9488;
+  --color-sage-soft: #ccfbf1;
+  --glow-color-1: rgba(37, 99, 235, 0.07);
+  --glow-color-2: rgba(13, 148, 136, 0.05);
+  --grain-opacity: 0.015;
+  --grain-blend: multiply;
 }
 
-/* Preset: Pena Alam (Botanical Sage) */
+/* 2. Langit Pagi */
+html[data-theme="sky"] {
+  --color-paper: #f0f7ff;
+  --color-paper-soft: #ffffff;
+  --color-paper-deep: #e0efff;
+  --color-ink: #0c1e35;
+  --color-ink-soft: #284160;
+  --color-mute: #5c7699;
+  --color-line: #cfe2f7;
+  --color-line-strong: #b4d0ef;
+  --color-accent: var(--theme-accent-custom, #0d9488);
+  --color-accent-deep: #0f766e;
+  --color-gold: #0284c7;
+  --color-sage: #059669;
+  --color-sage-soft: #d1fae5;
+  --glow-color-1: rgba(14, 165, 233, 0.1);
+  --glow-color-2: rgba(13, 148, 136, 0.07);
+  --grain-opacity: 0.012;
+  --grain-blend: multiply;
+}
+
+/* 3. Senja Persik */
+html[data-theme="peach"] {
+  --color-paper: #fff7f2;
+  --color-paper-soft: #ffffff;
+  --color-paper-deep: #fdece2;
+  --color-ink: #2d1a14;
+  --color-ink-soft: #593b32;
+  --color-mute: #8c6b60;
+  --color-line: #f2d8cb;
+  --color-line-strong: #e5bfb0;
+  --color-accent: var(--theme-accent-custom, #ea580c);
+  --color-accent-deep: #c2410c;
+  --color-gold: #f59e0b;
+  --color-sage: #16a34a;
+  --color-sage-soft: #dcfce7;
+  --glow-color-1: rgba(244, 63, 94, 0.07);
+  --glow-color-2: rgba(245, 158, 11, 0.08);
+  --grain-opacity: 0.015;
+  --grain-blend: multiply;
+}
+
+/* 4. Lavender Kreatif */
+html[data-theme="lavender"] {
+  --color-paper: #f7f5ff;
+  --color-paper-soft: #ffffff;
+  --color-paper-deep: #ede9fe;
+  --color-ink: #1e1633;
+  --color-ink-soft: #423663;
+  --color-mute: #726791;
+  --color-line: #ddd6fe;
+  --color-line-strong: #c4b5fd;
+  --color-accent: var(--theme-accent-custom, #7c3aed);
+  --color-accent-deep: #6d28d9;
+  --color-gold: #db2777;
+  --color-sage: #0d9488;
+  --color-sage-soft: #ccfbf1;
+  --glow-color-1: rgba(124, 58, 237, 0.08);
+  --glow-color-2: rgba(219, 39, 119, 0.05);
+  --grain-opacity: 0.014;
+  --grain-blend: multiply;
+}
+
+/* 5. Pena Alam */
 html[data-theme="sage"] {
   --color-paper: #f4f7f4;
   --color-paper-soft: #fcfffc;
@@ -87,14 +127,34 @@ html[data-theme="sage"] {
   --color-gold: #849348;
   --color-sage: #388e3c;
   --color-sage-soft: #dcfce7;
-
   --glow-color-1: rgba(46, 125, 50, 0.08);
   --glow-color-2: rgba(132, 147, 72, 0.06);
-
-  --grain-opacity: 0.025;
+  --grain-opacity: 0.02;
+  --grain-blend: multiply;
 }
 
-/* Preset: Klasik Naskah (Vintage Archive) */
+/* 6. Kopi & Senja */
+html[data-theme="cozy"] {
+  --color-paper: #faf6f0;
+  --color-paper-soft: #fffdfa;
+  --color-paper-deep: #f2ebe1;
+  --color-ink: #292524;
+  --color-ink-soft: #57534e;
+  --color-mute: #78716c;
+  --color-line: #e7e0d6;
+  --color-line-strong: #d6cbbe;
+  --color-accent: var(--theme-accent-custom, #d97706);
+  --color-accent-deep: #b45309;
+  --color-gold: #d97706;
+  --color-sage: #65a30d;
+  --color-sage-soft: #ecfccb;
+  --glow-color-1: rgba(217, 119, 6, 0.09);
+  --glow-color-2: rgba(194, 65, 12, 0.06);
+  --grain-opacity: 0.025;
+  --grain-blend: multiply;
+}
+
+/* 7. Klasik Naskah */
 html[data-theme="classic"] {
   --color-paper: #f8f3ea;
   --color-paper-soft: #fffdf8;
@@ -109,15 +169,13 @@ html[data-theme="classic"] {
   --color-gold: #b08d57;
   --color-sage: #4d6a46;
   --color-sage-soft: #e7ece2;
-
   --glow-color-1: rgba(176, 141, 87, 0.12);
   --glow-color-2: rgba(140, 58, 43, 0.06);
-
   --grain-opacity: 0.035;
   --grain-blend: multiply;
 }
 
-/* Preset: Malam Penulis (Midnight Slate / Dark Mode) */
+/* 8. Malam Penulis (Dark Mode) */
 html[data-theme="midnight"] {
   --color-paper: #12151b;
   --color-paper-soft: #1a1f28;
@@ -132,10 +190,8 @@ html[data-theme="midnight"] {
   --color-gold: #fbbf24;
   --color-sage: #34d399;
   --color-sage-soft: #064e3b;
-
   --glow-color-1: rgba(56, 189, 248, 0.06);
   --glow-color-2: rgba(251, 191, 36, 0.04);
-
   --grain-blend: screen;
   --grain-opacity: 0.02;
 }
@@ -143,6 +199,11 @@ html[data-theme="midnight"] {
 /* Custom Font Families */
 html[data-font="sans"] {
   --font-display-custom: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif-custom: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html[data-font="hybrid"] {
+  --font-display-custom: var(--font-display-face), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --font-serif-custom: var(--font-sans-face), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -162,7 +223,7 @@ html[data-corners="sharp"] {
 }
 
 html[data-corners="rounded"] {
-  --radius-elem: 0.625rem;
+  --radius-elem: 0.75rem;
 }
 
 html[data-corners="pill"] {
@@ -241,12 +302,13 @@ html[data-grain="false"] body::after {
     outline-offset: 3px;
   }
 
-  /* Adaptive corner radius for interactive elements */
+  /* Adaptive corner radius */
   html[data-corners="rounded"] button:not(.keep-sharp),
   html[data-corners="rounded"] input:not(.keep-sharp),
   html[data-corners="rounded"] textarea:not(.keep-sharp),
   html[data-corners="rounded"] select:not(.keep-sharp),
-  html[data-corners="rounded"] .theme-rounded {
+  html[data-corners="rounded"] .theme-rounded,
+  html[data-corners="rounded"] .theme-btn {
     border-radius: var(--radius-elem);
   }
 
@@ -257,6 +319,10 @@ html[data-grain="false"] body::after {
   html[data-corners="pill"] .theme-rounded {
     border-radius: var(--radius-elem);
   }
+
+  html[data-corners="pill"] .theme-btn {
+    border-radius: 9999px;
+  }
 }
 
 /* Butir kertas halus di atas seluruh halaman */
@@ -266,7 +332,7 @@ body::after {
   inset: 0;
   z-index: 80;
   pointer-events: none;
-  opacity: var(--grain-opacity, 0.035);
+  opacity: var(--grain-opacity, 0.02);
   mix-blend-mode: var(--grain-blend, multiply);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   transition: opacity 0.3s ease;
@@ -292,5 +358,68 @@ body::after {
       var(--color-gold),
       transparent
     );
+  }
+
+  /* Adaptive Card Component */
+  .theme-card {
+    border-radius: var(--radius-elem);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  }
+
+  html[data-card="minimal"] .theme-card {
+    background-color: transparent;
+    border: 1px solid transparent;
+    padding: 0;
+  }
+
+  html[data-card="bordered"] .theme-card {
+    background-color: var(--color-paper-soft);
+    border: 1px solid var(--color-line);
+    padding: 1rem;
+  }
+  html[data-card="bordered"] .theme-card:hover {
+    border-color: var(--color-accent);
+  }
+
+  html[data-card="elevated"] .theme-card {
+    background-color: var(--color-paper-soft);
+    border: 1px solid var(--color-line);
+    padding: 1rem;
+    box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.06), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+  }
+  html[data-card="elevated"] .theme-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+  }
+
+  html[data-card="tinted"] .theme-card {
+    background-color: var(--color-paper-deep);
+    border: 1px solid transparent;
+    padding: 1rem;
+  }
+  html[data-card="tinted"] .theme-card:hover {
+    border-color: var(--color-line-strong);
+  }
+
+  /* Adaptive Site Header */
+  html[data-header="classic"] .site-header-bar {
+    border-bottom: 1px solid color-mix(in srgb, var(--color-line) 80%, transparent);
+    background-color: color-mix(in srgb, var(--color-paper) 88%, transparent);
+  }
+
+  html[data-header="floating"] .site-header-bar {
+    top: 0.75rem;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 72rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-elem);
+    background-color: color-mix(in srgb, var(--color-paper-soft) 92%, transparent);
+    box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+  }
+
+  html[data-header="minimal"] .site-header-bar {
+    border-bottom: 1px solid transparent;
+    background-color: color-mix(in srgb, var(--color-paper) 85%, transparent);
   }
 }

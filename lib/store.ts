@@ -5,7 +5,12 @@ import { readingMinutes } from "@/lib/format";
 import { uniqueSlug } from "@/lib/slug";
 import { createClient as createServerSupabase } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/admin";
-import { deleteUploads } from "@/lib/uploads";
+import {
+  DEFAULT_THEME_SETTINGS,
+  sanitizeThemeSettings,
+  type ThemeSettings,
+} from "@/lib/theme";
+import { BUCKET_NAME, deleteUploads } from "@/lib/uploads";
 import type {
   AuthorProfile,
   Category,
@@ -447,6 +452,55 @@ export async function updateAuthorProfile(
 
   const { error } = await supabase.from("author_profile").upsert(payload);
   if (error) throw new StoreError(`Gagal menyimpan profil: ${error.message}`);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Pengaturan Tema Global (disimpan di Supabase Storage)                      */
+/* -------------------------------------------------------------------------- */
+
+const THEME_CONFIG_PATH = "_config/site-theme.json";
+
+export async function getSiteTheme(): Promise<ThemeSettings> {
+  try {
+    const supabase = await getSupabase(true);
+    const { data, error } = await supabase.storage
+      .from(BUCKET_NAME)
+      .download(THEME_CONFIG_PATH);
+
+    if (error || !data) {
+      return DEFAULT_THEME_SETTINGS;
+    }
+
+    const text = await data.text();
+    const parsed = JSON.parse(text) as Partial<ThemeSettings>;
+    return sanitizeThemeSettings(parsed, DEFAULT_THEME_SETTINGS);
+  } catch {
+    return DEFAULT_THEME_SETTINGS;
+  }
+}
+
+export async function saveSiteTheme(
+  input: Partial<ThemeSettings>,
+): Promise<ThemeSettings> {
+  const sanitized = sanitizeThemeSettings(input, DEFAULT_THEME_SETTINGS);
+  const supabase = await getSupabase(true);
+  const body = new Blob([JSON.stringify(sanitized, null, 2)], {
+    type: "application/json",
+  });
+
+  const { error } = await supabase.storage
+    .from(BUCKET_NAME)
+    .upload(THEME_CONFIG_PATH, body, {
+      contentType: "application/json",
+      upsert: true,
+      cacheControl: "0",
+    });
+
+  if (error) {
+    throw new StoreError(`Gagal menyimpan pengaturan tema: ${error.message}`);
+  }
+
+  return sanitized;
 }
 
 /* -------------------------------------------------------------------------- */

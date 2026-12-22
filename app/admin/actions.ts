@@ -15,10 +15,12 @@ import {
   deleteCategory,
   deleteWork,
   getWorkById,
+  saveSiteTheme,
   saveWork,
   setWorkStatus,
   updateAuthorProfile,
 } from "@/lib/store";
+import type { ThemeSettings } from "@/lib/theme";
 import { deleteUploads, saveUploads, UploadError } from "@/lib/uploads";
 import { MAX_FILES_PER_WORK } from "@/lib/upload-rules";
 import type {
@@ -400,4 +402,50 @@ export async function saveProfileAction(
 
   revalidatePublicData();
   redirect("/admin/profil?simpan=1");
+}
+
+/* -------------------------------------------------------------------------- */
+/* Tema & Tampilan Global                                                      */
+/* -------------------------------------------------------------------------- */
+
+export async function saveThemeAction(
+  _previousState: ActionState,
+  formData: FormData,
+): Promise<ActionState> {
+  await requireAdmin();
+
+  const raw = String(formData.get("themePayload") ?? "").trim();
+  if (!raw) {
+    return {
+      status: "error",
+      message: "Data pengaturan tema tidak ditemukan.",
+    };
+  }
+
+  let parsed: Partial<ThemeSettings>;
+  try {
+    parsed = JSON.parse(raw) as Partial<ThemeSettings>;
+  } catch {
+    return {
+      status: "error",
+      message: "Format pengaturan tema tidak valid.",
+    };
+  }
+
+  try {
+    await saveSiteTheme(parsed);
+  } catch (error) {
+    return {
+      status: "error",
+      message: messageFrom(error, "Pengaturan tema gagal disimpan."),
+    };
+  }
+
+  revalidatePublicData();
+  revalidatePath("/admin/tema");
+  return {
+    status: "success",
+    message:
+      "Tema utama website berhasil disimpan! Semua pengunjung kini melihat tampilan ini secara bawaan.",
+  };
 }

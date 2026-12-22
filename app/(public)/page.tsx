@@ -68,7 +68,7 @@ export default async function HomePage() {
               <div className="mt-9 flex flex-wrap items-center gap-4">
                 <Link
                   href="/karya"
-                  className="group inline-flex items-center gap-2.5 bg-ink px-6 py-3.5 text-[10px] uppercase tracking-[0.22em] text-paper transition-colors duration-300 hover:bg-accent"
+                  className="theme-btn group inline-flex items-center gap-2.5 bg-ink px-6 py-3.5 text-[10px] uppercase tracking-[0.22em] text-paper transition-colors duration-300 hover:bg-accent"
                 >
                   Jelajahi karya
                   <svg
@@ -84,7 +84,7 @@ export default async function HomePage() {
                 </Link>
                 <Link
                   href="/tentang"
-                  className="inline-flex items-center gap-2 border border-ink/20 px-6 py-3.5 text-[10px] uppercase tracking-[0.22em] text-ink transition-colors duration-300 hover:border-accent hover:text-accent"
+                  className="theme-btn inline-flex items-center gap-2 border border-ink/20 px-6 py-3.5 text-[10px] uppercase tracking-[0.22em] text-ink transition-colors duration-300 hover:border-accent hover:text-accent"
                 >
                   Tentang penulis
                 </Link>
@@ -123,9 +123,9 @@ export default async function HomePage() {
                   >
                     <span
                       aria-hidden="true"
-                      className="absolute -inset-3 hidden border border-line lg:block"
+                      className="theme-rounded absolute -inset-3 hidden border border-line lg:block"
                     />
-                    <div className="overflow-hidden">
+                    <div className="theme-rounded overflow-hidden">
                       <CoverArt
                         title={featuredWork.title}
                         category={featuredCategory}
