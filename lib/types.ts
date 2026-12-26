@@ -26,6 +26,8 @@ export interface Work {
   publishedAt: string;
   featured?: boolean;
   status: WorkStatus;
+  coverFile?: WorkFile;
+  coverUrl?: string;
   files?: WorkFile[];
   updatedAt?: string;
 }
@@ -38,6 +40,7 @@ export interface WorkSummary {
   excerpt: string;
   publishedAt: string;
   readingMinutes: number;
+  coverUrl?: string;
 }
 
 export interface Experience {
@@ -83,7 +86,10 @@ export interface WorkInput {
   publishedAt: string;
   status: WorkStatus;
   featured: boolean;
+  coverFile?: WorkFile;
+  removeCover?: boolean;
   files?: WorkFile[];
+  removedFileIds?: string[];
 }
 
 export interface CategoryInput {

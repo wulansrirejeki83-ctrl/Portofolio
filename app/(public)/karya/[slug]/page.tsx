@@ -137,14 +137,25 @@ export default async function WorkDetailPage({ params }: WorkPageProps) {
         </header>
 
         <div className="mx-auto mt-10 max-w-5xl sm:mt-14">
-          <CoverArt
-            title={work.title}
-            category={category.name}
-            seed={work.slug}
-            author={authorName}
-            variant="wide"
-            className="aspect-[16/11] w-full sm:aspect-[21/9]"
-          />
+          {work.coverUrl ? (
+            <div className="mx-auto max-w-sm overflow-hidden border border-line bg-paper-soft p-2.5 shadow-lg theme-rounded">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={work.coverUrl}
+                alt={`Sampul ${work.title}`}
+                className="aspect-[3/4] w-full object-cover theme-rounded"
+              />
+            </div>
+          ) : (
+            <CoverArt
+              title={work.title}
+              category={category.name}
+              seed={work.slug}
+              author={authorName}
+              variant="wide"
+              className="aspect-[16/11] w-full sm:aspect-[21/9]"
+            />
+          )}
         </div>
 
         <WorkFiles files={files} />

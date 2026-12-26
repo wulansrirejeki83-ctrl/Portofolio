@@ -21,7 +21,12 @@ import {
   updateAuthorProfile,
 } from "@/lib/store";
 import type { ThemeSettings } from "@/lib/theme";
-import { deleteUploads, saveUploads, UploadError } from "@/lib/uploads";
+import {
+  deleteUploads,
+  saveCoverUpload,
+  saveUploads,
+  UploadError,
+} from "@/lib/uploads";
 import { MAX_FILES_PER_WORK } from "@/lib/upload-rules";
 import type {
   AuthorProfile,
@@ -111,6 +116,10 @@ export async function saveWorkAction(
   const status: WorkStatus =
     field(formData, "status") === "draft" ? "draft" : "published";
   const featured = formData.get("featured") === "on";
+  const coverInput = formData.get("cover");
+  const coverUpload =
+    coverInput instanceof File && coverInput.size > 0 ? coverInput : null;
+  const removeCover = formData.get("removeCover") === "on";
   const uploads = formData
     .getAll("files")
     .filter((entry): entry is File => entry instanceof File && entry.size > 0);
@@ -162,8 +171,10 @@ export async function saveWorkAction(
   }
 
   let addedFiles: WorkFile[] = [];
+  let addedCover: WorkFile | undefined;
 
   try {
+    addedCover = coverUpload ? await saveCoverUpload(coverUpload) : undefined;
     addedFiles = await saveUploads(uploads, existingFiles.length);
     await saveWork({
       id,
@@ -175,10 +186,16 @@ export async function saveWorkAction(
       publishedAt,
       status,
       featured,
+      coverFile: addedCover,
+      removeCover: removeCover && !addedCover,
       files: [...existingFiles, ...addedFiles],
+      removedFileIds: removedFiles.map((f) => f.id),
     });
   } catch (error) {
-    await deleteUploads(addedFiles);
+    await deleteUploads([
+      ...addedFiles,
+      ...(addedCover ? [addedCover] : []),
+    ]);
     return {
       status: "error",
       message: messageFrom(error, "Karya gagal disimpan."),
@@ -187,7 +204,11 @@ export async function saveWorkAction(
     };
   }
 
-  await deleteUploads(removedFiles);
+  const obsoleteFiles = [...removedFiles];
+  if ((addedCover || removeCover) && currentWork?.coverFile) {
+    obsoleteFiles.push(currentWork.coverFile);
+  }
+  await deleteUploads(obsoleteFiles);
 
   revalidatePublicData();
   redirect(`/admin/karya?simpan=1`);

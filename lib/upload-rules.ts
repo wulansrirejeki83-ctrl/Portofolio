@@ -13,6 +13,32 @@ export const ACCEPTED_UPLOAD_EXTENSIONS = [
   "webp",
 ] as const;
 
+export const ACCEPTED_COVER_EXTENSIONS = [
+  "png",
+  "jpg",
+  "jpeg",
+  "webp",
+] as const;
+
+export type CoverExtension = (typeof ACCEPTED_COVER_EXTENSIONS)[number];
+
+export const COVER_ACCEPT = ACCEPTED_COVER_EXTENSIONS.map(
+  (extension) => `.${extension}`,
+).join(",");
+
+export const COVER_FILE_ID_PREFIX = "cover-";
+
+export function isCoverFileId(id: string): boolean {
+  return id.startsWith(COVER_FILE_ID_PREFIX);
+}
+
+export function coverExtension(name: string): CoverExtension | null {
+  const ext = rawExtension(name);
+  return (ACCEPTED_COVER_EXTENSIONS as readonly string[]).includes(ext)
+    ? (ext as CoverExtension)
+    : null;
+}
+
 export type UploadExtension = (typeof ACCEPTED_UPLOAD_EXTENSIONS)[number];
 
 export const UPLOAD_ACCEPT = ACCEPTED_UPLOAD_EXTENSIONS.map(

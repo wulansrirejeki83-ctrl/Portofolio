@@ -2,6 +2,8 @@ import "server-only";
 
 import { randomUUID } from "node:crypto";
 import {
+  COVER_FILE_ID_PREFIX,
+  coverExtension,
   MAX_FILES_PER_WORK,
   MAX_UPLOAD_BYTES,
   MAX_UPLOAD_MB,
@@ -145,6 +147,56 @@ export async function saveUploads(
   }
 
   return uploadedFiles;
+}
+
+/**
+ * Validasi lalu simpan satu gambar sampul (cover) ke Supabase Storage.
+ */
+export async function saveCoverUpload(file: File): Promise<WorkFile> {
+  const extension = coverExtension(file.name);
+
+  if (!extension) {
+    throw new UploadError(
+      `Format sampul "${file.name}" tidak didukung. Gunakan gambar PNG, JPG, atau WebP.`,
+    );
+  }
+
+  if (file.size > MAX_UPLOAD_BYTES) {
+    throw new UploadError(
+      `Gambar sampul "${file.name}" melebihi batas ${MAX_UPLOAD_MB} MB.`,
+    );
+  }
+
+  const buffer = Buffer.from(await file.arrayBuffer());
+
+  if (!hasValidSignature(extension, buffer)) {
+    throw new UploadError(
+      `Isi berkas sampul "${file.name}" tidak cocok dengan format .${extension}.`,
+    );
+  }
+
+  const meta: WorkFile = {
+    id: `${COVER_FILE_ID_PREFIX}${randomUUID()}`,
+    name: displayName(file.name),
+    mime: MIME_BY_EXTENSION[extension],
+    size: buffer.length,
+    extension,
+  };
+
+  const supabase = await getStorageClient();
+  const storagePath = `${meta.id}.${meta.extension}`;
+  const { error } = await supabase.storage
+    .from(BUCKET_NAME)
+    .upload(storagePath, buffer, {
+      contentType: meta.mime,
+      upsert: true,
+    });
+
+  if (error) {
+    throw new UploadError(`Gagal mengunggah sampul: ${error.message}`);
+  }
+
+  return meta;
 }
 
 /**

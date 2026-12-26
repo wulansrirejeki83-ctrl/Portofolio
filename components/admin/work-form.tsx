@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState, type ChangeEvent } from "react";
+import { useActionState, useEffect, useRef, useState, type ChangeEvent } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -9,6 +9,7 @@ import {
   ImageIcon,
   LoaderCircle,
   Paperclip,
+  RotateCcw,
   Sparkles,
   Upload,
 } from "lucide-react";
@@ -19,6 +20,8 @@ import { StatusBadge } from "@/components/admin/status-badge";
 import { initialActionState } from "@/lib/action-state";
 import { slugify } from "@/lib/slug";
 import {
+  COVER_ACCEPT,
+  coverExtension,
   fileKind,
   formatBytes,
   MAX_FILES_PER_WORK,
@@ -54,6 +57,17 @@ export function WorkForm({ categories, work }: WorkFormProps) {
   const [content, setContent] = useState(work?.content ?? "");
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [fileError, setFileError] = useState<string | null>(null);
+  const [coverPreview, setCoverPreview] = useState<string | null>(null);
+  const [coverFileName, setCoverFileName] = useState<string | null>(null);
+  const [coverError, setCoverError] = useState<string | null>(null);
+  const [removeCover, setRemoveCover] = useState(false);
+  const coverInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    return () => {
+      if (coverPreview) URL.revokeObjectURL(coverPreview);
+    };
+  }, [coverPreview]);
 
   const existingFiles = work?.files ?? [];
   const totalFiles = existingFiles.length + selectedFiles.length;
@@ -93,12 +107,55 @@ export function WorkForm({ categories, work }: WorkFormProps) {
     setFileError(null);
   }
 
+  function handleCoverChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (coverPreview) URL.revokeObjectURL(coverPreview);
+
+    if (!file) {
+      setCoverPreview(null);
+      setCoverFileName(null);
+      setCoverError(null);
+      return;
+    }
+
+    if (!coverExtension(file.name)) {
+      setCoverPreview(null);
+      setCoverFileName(null);
+      setCoverError(
+        `Format "${file.name}" tidak didukung. Gunakan PNG, JPG, atau WebP.`,
+      );
+      return;
+    }
+
+    if (file.size > MAX_UPLOAD_BYTES) {
+      setCoverPreview(null);
+      setCoverFileName(null);
+      setCoverError(
+        `Gambar sampul "${file.name}" melebihi batas ${MAX_UPLOAD_MB} MB.`,
+      );
+      return;
+    }
+
+    setCoverError(null);
+    setRemoveCover(false);
+    setCoverFileName(file.name);
+    setCoverPreview(URL.createObjectURL(file));
+  }
+
+  function clearSelectedCover() {
+    if (coverPreview) URL.revokeObjectURL(coverPreview);
+    setCoverPreview(null);
+    setCoverFileName(null);
+    setCoverError(null);
+    if (coverInputRef.current) coverInputRef.current.value = "";
+  }
+
   return (
     <form
       action={formAction}
       className="mt-8"
       onSubmit={(event) => {
-        if (fileError) event.preventDefault();
+        if (fileError || coverError) event.preventDefault();
       }}
     >
       {work ? <input type="hidden" name="id" value={work.id} /> : null}
@@ -429,6 +486,101 @@ export function WorkForm({ categories, work }: WorkFormProps) {
                 </span>
               </span>
             </label>
+          </section>
+
+          <section className="border border-line bg-paper-soft p-5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-[9px] uppercase tracking-[0.22em] text-mute">
+                Sampul / Cover Karya
+              </p>
+              <span className="text-[9px] uppercase tracking-[0.16em] text-mute">
+                Opsional
+              </span>
+            </div>
+            <p className="mt-1.5 font-serif text-xs leading-relaxed text-mute">
+              Unggah foto sampul buku sendiri (PNG, JPG, WebP). Jika kosong,
+              sistem memakai sampul otomatis.
+            </p>
+
+            {coverPreview || (work?.coverUrl && !removeCover) ? (
+              <div className="mt-3 space-y-2.5">
+                <div className="overflow-hidden border border-line bg-paper">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={coverPreview ?? work?.coverUrl}
+                    alt="Pratinjau sampul karya"
+                    className="aspect-[4/5] w-full object-cover"
+                  />
+                </div>
+                {coverFileName ? (
+                  <p className="truncate font-serif text-[11px] text-ink-soft">
+                    Dipilih: {coverFileName}
+                  </p>
+                ) : null}
+              </div>
+            ) : (
+              <div className="mt-3 flex aspect-[4/3] flex-col items-center justify-center border border-dashed border-line bg-paper/60 px-4 text-center">
+                <ImageIcon aria-hidden="true" className="h-6 w-6 text-mute" />
+                <span className="mt-2 font-serif text-xs text-mute">
+                  {removeCover
+                    ? "Sampul khusus akan dihapus saat disimpan"
+                    : "Memakai sampul artistik otomatis"}
+                </span>
+              </div>
+            )}
+
+            <div className="mt-3 flex flex-col gap-2">
+              <label
+                htmlFor="cover"
+                className="flex cursor-pointer items-center justify-center gap-2 border border-line-strong bg-paper px-3.5 py-2 text-[10px] uppercase tracking-[0.18em] text-ink transition-colors hover:border-accent hover:text-accent"
+              >
+                <Upload aria-hidden="true" className="h-3.5 w-3.5 text-accent" />
+                {coverPreview || (work?.coverUrl && !removeCover)
+                  ? "Ganti gambar sampul"
+                  : "Unggah gambar sampul"}
+                <input
+                  ref={coverInputRef}
+                  id="cover"
+                  name="cover"
+                  type="file"
+                  accept={COVER_ACCEPT}
+                  onChange={handleCoverChange}
+                  className="sr-only"
+                />
+              </label>
+
+              {coverPreview ? (
+                <button
+                  type="button"
+                  onClick={clearSelectedCover}
+                  className="flex items-center justify-center gap-1.5 border border-line px-3 py-1.5 text-[9px] uppercase tracking-[0.16em] text-mute transition-colors hover:border-accent hover:text-accent"
+                >
+                  <RotateCcw aria-hidden="true" className="h-3 w-3" />
+                  Batalkan gambar baru
+                </button>
+              ) : null}
+
+              {work?.coverUrl ? (
+                <label className="flex items-center gap-2 border border-line bg-paper px-3 py-2 text-[10px] uppercase tracking-[0.14em] text-ink-soft">
+                  <input
+                    type="checkbox"
+                    name="removeCover"
+                    checked={removeCover}
+                    onChange={(event) => {
+                      const checked = event.target.checked;
+                      setRemoveCover(checked);
+                      if (checked) clearSelectedCover();
+                    }}
+                    className="h-3.5 w-3.5 accent-[#8c3a2b]"
+                  />
+                  Hapus sampul (pakai otomatis)
+                </label>
+              ) : null}
+            </div>
+
+            {coverError ? (
+              <p className="mt-2 font-serif text-xs text-accent">{coverError}</p>
+            ) : null}
           </section>
 
           <section className="space-y-2.5 border border-line bg-paper-soft p-5">

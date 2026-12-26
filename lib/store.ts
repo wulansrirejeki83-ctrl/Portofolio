@@ -11,6 +11,7 @@ import {
   type ThemeSettings,
 } from "@/lib/theme";
 import { BUCKET_NAME, deleteUploads } from "@/lib/uploads";
+import { COVER_FILE_ID_PREFIX, isCoverFileId } from "@/lib/upload-rules";
 import type {
   AuthorProfile,
   Category,
@@ -50,6 +51,7 @@ export function toWorkSummary(work: Work, categoryName: string): WorkSummary {
     excerpt: work.excerpt,
     publishedAt: work.publishedAt,
     readingMinutes: work.content.trim() ? readingMinutes(work.content) : 0,
+    coverUrl: work.coverUrl,
   };
 }
 
@@ -328,6 +330,58 @@ export async function saveWork(input: WorkInput): Promise<Work> {
     throw new StoreError(`Gagal menyimpan karya: ${upsertError.message}`);
   }
 
+  // Hapus berkas lampiran yang ditandai dihapus
+  if (input.removedFileIds && input.removedFileIds.length > 0) {
+    const { error: deleteRemovedError } = await supabase
+      .from("work_files")
+      .delete()
+      .eq("work_id", workId)
+      .in("id", input.removedFileIds);
+
+    if (deleteRemovedError) {
+      throw new StoreError(
+        `Gagal menghapus data berkas lama: ${deleteRemovedError.message}`,
+      );
+    }
+  }
+
+  // Kelola sampul (cover) karya
+  if (input.removeCover || input.coverFile) {
+    let deleteCoverQuery = supabase
+      .from("work_files")
+      .delete()
+      .eq("work_id", workId)
+      .like("id", `${COVER_FILE_ID_PREFIX}%`);
+
+    if (input.coverFile) {
+      deleteCoverQuery = deleteCoverQuery.neq("id", input.coverFile.id);
+    }
+
+    const { error: deleteCoverError } = await deleteCoverQuery;
+    if (deleteCoverError) {
+      throw new StoreError(
+        `Gagal memperbarui data sampul: ${deleteCoverError.message}`,
+      );
+    }
+  }
+
+  if (input.coverFile) {
+    const cf = input.coverFile;
+    const { error: coverError } = await supabase.from("work_files").upsert({
+      id: cf.id,
+      work_id: workId,
+      name: cf.name,
+      mime: cf.mime,
+      size: cf.size,
+      extension: cf.extension,
+      storage_path: `${cf.id}.${cf.extension}`,
+    });
+
+    if (coverError) {
+      throw new StoreError(`Gagal menyimpan data sampul: ${coverError.message}`);
+    }
+  }
+
   // Simpan / update metadata files ke tabel work_files
   if (files.length > 0) {
     const fileRows = files.map((f) => ({
@@ -337,7 +391,7 @@ export async function saveWork(input: WorkInput): Promise<Work> {
       mime: f.mime,
       size: f.size,
       extension: f.extension,
-      storage_path: `${workId}/${f.id}.${f.extension}`,
+      storage_path: `${f.id}.${f.extension}`,
     }));
 
     const { error: fileError } = await supabase
@@ -360,9 +414,13 @@ export async function deleteWork(id: string): Promise<void> {
 
   if (!work) throw new StoreError("Karya tidak ditemukan.");
 
-  // Hapus berkas fisik dari storage jika ada
-  if (work.files && work.files.length > 0) {
-    await deleteUploads(work.files);
+  // Hapus berkas fisik & sampul dari storage jika ada
+  const filesToDelete = [
+    ...(work.files ?? []),
+    ...(work.coverFile ? [work.coverFile] : []),
+  ];
+  if (filesToDelete.length > 0) {
+    await deleteUploads(filesToDelete);
   }
 
   const { error } = await supabase.from("works").delete().eq("id", id);
@@ -509,7 +567,7 @@ export async function saveSiteTheme(
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function mapWorkRow(row: any): Work {
-  const filesList: WorkFile[] = Array.isArray(row.work_files)
+  const allFiles: WorkFile[] = Array.isArray(row.work_files)
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     ? row.work_files.map((f: any) => ({
         id: f.id,
@@ -519,6 +577,9 @@ function mapWorkRow(row: any): Work {
         extension: f.extension,
       }))
     : [];
+
+  const coverFile = allFiles.find((f) => isCoverFileId(f.id));
+  const filesList = allFiles.filter((f) => !isCoverFileId(f.id));
 
   return {
     id: row.id,
@@ -530,6 +591,8 @@ function mapWorkRow(row: any): Work {
     publishedAt: row.published_at,
     featured: Boolean(row.featured),
     status: row.status as WorkStatus,
+    coverFile,
+    coverUrl: coverFile ? `/api/berkas/${coverFile.id}` : undefined,
     files: filesList,
     updatedAt: row.updated_at,
   };

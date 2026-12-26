@@ -10,6 +10,7 @@ interface CoverArtProps {
   variant?: Variant;
   className?: string;
   author?: string;
+  coverUrl?: string;
 }
 
 const palettes = [
@@ -51,7 +52,26 @@ export function CoverArt({
   variant = "card",
   className,
   author = site.name,
+  coverUrl,
 }: CoverArtProps) {
+  if (coverUrl) {
+    return (
+      <div
+        className={cn(
+          "relative isolate overflow-hidden bg-paper-deep",
+          className,
+        )}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={coverUrl}
+          alt={`Sampul ${title}`}
+          className="h-full w-full object-cover"
+        />
+      </div>
+    );
+  }
+
   const baseTone = categoryTone[category] ?? 0;
   const palette =
     palettes[(baseTone + ((hashCode(seed) + 1) % 2)) % palettes.length];

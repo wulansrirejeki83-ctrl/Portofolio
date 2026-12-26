@@ -16,6 +16,7 @@ export function WorkCard({ work }: WorkCardProps) {
             title={work.title}
             category={work.categoryName}
             seed={work.slug}
+            coverUrl={work.coverUrl}
             className="aspect-[4/5] w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         </div>
